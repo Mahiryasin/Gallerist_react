@@ -1,0 +1,27 @@
+.Hizmet-Details{
+    filter:drop-shadow(5px 5px 20px white);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-evenly;
+    text-align: center;
+    width: 280px;
+    height: 330px;
+    border-radius: 10px;
+    border: 1px solid white;
+}
+.Hizmet-Details h3{
+    font-size: 25px;
+}
+.circle{
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background-color: rgb(26, 5, 118);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.Hizmet-Details p{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}

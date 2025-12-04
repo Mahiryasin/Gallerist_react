@@ -1,0 +1,28 @@
+/* UserStep.css */
+
+/* Inputları alt alta sıralamak için flex-column yapısı */
+.user-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Inputlar arası boşluk */
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Her bir satırın tam genişlikte olması */
+.full-width-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-end; /* İkon ile inputu hizalar */
+}
+
+/* Submit butonu rengini yeşil yapmak isterseniz (Opsiyonel) */
+.btn-finish {
+    background-color: #2e7d32 !important; /* Yeşil tonu */
+    transition: all 0.3s ease;
+}
+
+.btn-finish:hover {
+    background-color: #1b5e20 !important;
+    transform: translateY(-2px);
+}
