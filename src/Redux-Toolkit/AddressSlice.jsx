@@ -6,8 +6,9 @@ const initialState={
 success:false,
 error:false,
 passing_page:false,
-address_id:0
+address_id:0,
 }
+
 
 export const saveAddress=createAsyncThunk("Address",async(action)=>{
  const save_city=await axios.post("http://localhost:8081/api/city/save",{
@@ -51,20 +52,10 @@ export const AddressSlice=createSlice({
         builder.addCase(saveAddress.rejected,(state,action)=>{
           state.error=true;
         });
+     
+ }
 
-    }
-
-    
-
-  
 })
-
-
-
-
-
-
-
 export const { success_false,error_false} = AddressSlice.actions
 
 export default AddressSlice.reducer

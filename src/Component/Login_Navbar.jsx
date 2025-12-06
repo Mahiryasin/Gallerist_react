@@ -7,6 +7,7 @@ import LoginIcon from '@mui/icons-material/Login';
 import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Link } from 'react-router';
+import { useSelector } from 'react-redux';
 
 
 
@@ -15,6 +16,8 @@ import { Link } from 'react-router';
 function Login_Navbar() {
     const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const isLogin=useSelector((store)=>store.Authentication.isLogin);
+  console.log(isLogin);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -41,10 +44,10 @@ function Login_Navbar() {
         open={open}
         onClose={handleClose}
       >
-        <MenuItem
+        <MenuItem sx={{color:"black"}}
        onClick={handleClose} 
           
-        >Adres Bilgilerim</MenuItem>
+        ><Link style={{textDecoration:"none",color:"black"}} to="/Address_info">Adres Bilgilerim</Link></MenuItem>
         <MenuItem
 
        onClick={handleClose}>Hesap Bilgilerim</MenuItem>
@@ -54,8 +57,8 @@ function Login_Navbar() {
      <li><button>İlanlarım</button></li>
 
     </ul>
-
-    <div className='button-group'>
+  
+   {!isLogin ?  <div className='button-group'>
     <Button id='navbar-button' endIcon={<LoginIcon/>}  variant="outlined" sx={{
         color:"white",
         borderColor:"black",
@@ -71,7 +74,7 @@ function Login_Navbar() {
 
         
     }}><Link to={"/Login"}>Giriş Yap</Link></Button>
-     </div>
+     </div>:null}
      
       
     </div>

@@ -1,0 +1,29 @@
+.Address_info_container{
+    background: url("../assets/car_images.png");
+    background-size: 100% 100%;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Address_info_sub_container{
+  background: transparent;
+ backdrop-filter: blur(20px);
+ display: flex;
+ justify-content: space-around;
+ align-items: center;
+ flex-direction: column;
+ border-radius: 15px;
+  width: 800px;
+  height: 500px;
+  border: 1px solid white;
+}
+.Address_info_sub_container p{
+    font-size: 30px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+}

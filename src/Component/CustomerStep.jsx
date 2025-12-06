@@ -15,6 +15,7 @@ import "../Css/Record.css";
 import { customerSchema } from './CustomerYup'; 
 import { Customer, Gallerist } from '../Redux-Toolkit/CustomerSlice';
 import { setsuccess,seterror } from '../Redux-Toolkit/CustomerSlice';
+import { useNavigate } from 'react-router';
 
 function CustomerStep({onNext}) {
 
@@ -30,6 +31,7 @@ function CustomerStep({onNext}) {
  
 
   const dispatch = useDispatch();
+  const Navigate=useNavigate();
 
   useEffect(() => {
     if (success || error) {
@@ -41,7 +43,7 @@ function CustomerStep({onNext}) {
       setTimeout(() => {
         if(passing_page){
              alert("Kayıt Başarıyla Tamamlandı! Giriş sayfasına yönlendiriliyorsunuz...");
-                    window.location.href="http://localhost:5173/";
+              Navigate("/Anasayfa");
           
         }
       }, 3500);

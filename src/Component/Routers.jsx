@@ -5,6 +5,7 @@ import App_Clon from './App_Clon'
 import Record from './Record'
 import RegisterPage from './RegisterPage'
 import Login from './Login'
+import Address_info from './Address_info'
 
 function Routers() {
   return (
@@ -14,6 +15,7 @@ function Routers() {
     <Route path="/Anasayfa" element={<App_Clon/>}></Route>
     <Route path="/Record" element={<RegisterPage/>}></Route>
     <Route path='/Login' element={<Login/>} />
+    <Route path='/Address_info' element={<Address_info/>}></Route>
       
     </Routes>
   )
