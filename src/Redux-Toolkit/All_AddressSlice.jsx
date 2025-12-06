@@ -1,6 +1,7 @@
 import React from 'react'
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import axios from 'axios'
+import { array } from 'yup'
 
 const initialState={
 data:{}
@@ -32,6 +33,7 @@ export const All_AddressSlice=createSlice({
          builder.addCase(Get_All_Address.rejected,(state,action)=>{
          alert("server error");
         });
+      
 
     }
 

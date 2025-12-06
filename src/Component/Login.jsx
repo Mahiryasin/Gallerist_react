@@ -44,7 +44,9 @@ function Login() {
     setTimeout(() => {
       dispatch(set_error());
       dispatch(set_success());
+      if(success){
       Navigate("/Anasayfa");
+      }
   
     }, 3000);
    }
