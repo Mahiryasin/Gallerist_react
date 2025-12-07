@@ -1,0 +1,71 @@
+.ilanDetails{
+    background: url("../assets/car_images.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ilanDetails-Container{
+  
+    display: flex;
+    flex-direction: row;
+    margin-top: 100px;
+    gap: 20px;
+
+}
+.ilanDetails img{
+    width: 400px;
+    height: 500px;
+}
+.info-contanier{
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: transparent;
+    backdrop-filter: blur(20px);
+    width: 300px;
+    height: 500px;
+    border: 1px solid black;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.ilan-card-details-price{
+  background-color: orange;
+   padding: 23px;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    color: white;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif !important;
+
+}
+.ilan-card-details1{
+    padding: 23px;
+    position: relative;
+    height: 30px;
+     color: white;
+    font-size: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ilan-card-details1::before{
+content: "";
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 1px;
+background-color: white;
+
+}

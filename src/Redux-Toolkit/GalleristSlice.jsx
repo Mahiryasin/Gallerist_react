@@ -8,18 +8,43 @@ const initialState={
  error:false
 }
 
+
+
 export const PostCar=createAsyncThunk("Car",async(action)=>{
  const save_car=await axios.post("http://localhost:8081/api/car/save",{
-    plaka:action.plaka,
-    brand:action.marka,
-    model:action.model,
-    productionYear:action.yil,
-    price:action.fiyat,
-    damagePrice:action.HasarTutarı,
-    currencyCode:action. paraBirimi,
-    statusCode:action.durum
+    
+    plaka:action.values.plaka,
+    brand:action.values.marka,
+    model:action.values.model,
+    productionYear:action.values.yil,
+    price:action.values.fiyat,
+    damagePrice:action.values.HasarTutarı,
+    currencyCode:action.values.paraBirimi,
+    statusCode:action.values.durum,
+    
+},{
+    headers:{
+        "Authorization":`Bearer ${action.token}`
+    }
 });
-  return save_car.data;
+const save_photo=await axios.post("http://localhost:8081/api/car/PhotoSave",{
+    car_id:save_car.data.id,
+    name:action.photo
+},{
+    headers:{
+        "Authorization":`Bearer ${action.token}`
+    }
+});
+const save_galleristcar=await axios.post("http://localhost:8081/api/gallerist-car/save",{
+    carId:save_car.data.id,
+    userId:action.user_id
+},{
+ headers:{
+        "Authorization":`Bearer ${action.token}`
+ }
+    });
+ 
+return save_galleristcar.data;
 })
 
 export const galleristSlice=createSlice({

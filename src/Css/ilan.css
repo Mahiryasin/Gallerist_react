@@ -1,0 +1,132 @@
+
+.ilan-page {
+    width: 100%;
+   min-height: 100vh; 
+    background: url("../assets/car_images.png"); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    padding-top: 40px; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.glass-header {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; 
+    
+    background: transparent;
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    margin-top: 70px;
+    border-radius: 20px;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(49, 46, 129, 0.4);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #312e81;
+    line-height: 1;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 5px 15px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.filter-container:hover {
+    border-color: #312e81;
+    box-shadow: 0 0 0 4px rgba(49, 46, 129, 0.1);
+}
+
+.filter-icon-wrapper {
+    display: flex;
+    align-items: center;
+    padding-right: 10px;
+    border-right: 1px solid #ddd;
+}
+
+.stylish-select {
+    border: none;
+    background: transparent;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+    min-width: 200px;
+}
+
+.stylish-select option {
+    color: #333;
+    padding: 10px;
+}
+
+@media (max-width: 768px) {
+    .glass-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .filter-container {
+        width: 100%;
+    }
+    
+    .stylish-select {
+        width: 100%;
+    }
+}
+.card-container{
+    margin-top: 50px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 20px;
+    flex-direction: column;
+}

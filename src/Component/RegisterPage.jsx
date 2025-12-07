@@ -9,11 +9,11 @@ import StepConnector, { stepConnectorClasses } from '@mui/material/StepConnector
 import bgImage from "../assets/Gemini_Generated_Image_obb2llobb2llobb2.png" 
 
 import HomeIcon from '@mui/icons-material/Home';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet'; // Hesap için yeni ikon
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import PersonIcon from '@mui/icons-material/Person'; 
 import LockIcon from '@mui/icons-material/Lock';
 
-// Bileşenler
+
 import Account from "./Account";
 import Record  from "./Record"; 
 import { Customer } from '../Redux-Toolkit/CustomerSlice';
@@ -119,7 +119,7 @@ export default function RegisterPage() {
         {steps.map((label) => (
           <Step key={label}>
             <StepLabel StepIconComponent={ColorlibStepIcon}>
-                {/* Yazı rengini beyaz yaptım okunması için */}
+              
                 <span style={{color: 'white', fontWeight: 'bold'}}>{label}</span>
             </StepLabel>
           </Step>

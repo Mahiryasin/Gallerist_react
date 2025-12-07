@@ -6,6 +6,9 @@ import Record from './Record'
 import RegisterPage from './RegisterPage'
 import Login from './Login'
 import Address_info from './Address_info'
+import Account_info from './Account_info'
+import İlanlar from './ilanlarım'
+import İlanDetails  from "./İlanDetails"
 
 function Routers() {
   return (
@@ -16,6 +19,11 @@ function Routers() {
     <Route path="/Record" element={<RegisterPage/>}></Route>
     <Route path='/Login' element={<Login/>} />
     <Route path='/Address_info' element={<Address_info/>}></Route>
+    <Route path='/Account_info' element={<Account_info/>}></Route>
+    <Route path='/ilanlarım' element={<İlanlar/>}></Route>
+    <Route path='/İlanDetails/:id' element={<İlanDetails/>}></Route>
+
+
       
     </Routes>
   )

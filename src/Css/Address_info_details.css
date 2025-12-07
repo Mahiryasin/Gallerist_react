@@ -5,6 +5,7 @@
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
+    position:relative ;
 
 }
 .Address_info-mapper span{
@@ -16,4 +17,12 @@
 }
 ::selection{
     user-select: none;
+}
+.close-icon{
+    cursor: pointer;
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    font-size: 20px;
+    color: white;
 }

@@ -48,13 +48,13 @@ function Login_Navbar() {
        onClick={handleClose} 
           
         ><Link style={{textDecoration:"none",color:"black"}} to="/Address_info">Adres Bilgilerim</Link></MenuItem>
-        <MenuItem
+        <MenuItem sx={{color:"black"}}
 
-       onClick={handleClose}>Hesap Bilgilerim</MenuItem>
+       onClick={handleClose}><Link style={{textDecoration:"none",color:"black"}} to="/Account_info">Hesap Bilgilerim</Link></MenuItem>
       </Menu>
       
      <li><button>Satışlarım</button></li>
-     <li><button>İlanlarım</button></li>
+     <li><button><Link style={{textDecoration:"none",color:"white"}} to="/ilanlarım">İlanlarım</Link></button></li>
 
     </ul>
   
