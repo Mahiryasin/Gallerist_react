@@ -9,6 +9,8 @@ import Address_info from './Address_info'
 import Account_info from './Account_info'
 import İlanlar from './ilanlarım'
 import İlanDetails  from "./İlanDetails"
+import SatilanAraclarim from './SatilanAraclarim';
+import Customer_Login from './Customer_Login'
 
 function Routers() {
   return (
@@ -21,7 +23,9 @@ function Routers() {
     <Route path='/Address_info' element={<Address_info/>}></Route>
     <Route path='/Account_info' element={<Account_info/>}></Route>
     <Route path='/ilanlarım' element={<İlanlar/>}></Route>
+    <Route path='/satilan-araclarim' element={<SatilanAraclarim/>}></Route>
     <Route path='/İlanDetails/:id' element={<İlanDetails/>}></Route>
+    <Route path="/Customer_Login" element={<Customer_Login/>}></Route>
 
 
       

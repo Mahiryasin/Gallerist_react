@@ -28,7 +28,7 @@ const userSchema = Yup.object({
         .min(6, "Şifre en az 6 karakter olmalıdır"),
     passwordAgain: Yup.string()
         .required("Şifre tekrarı zorunludur")
-        .oneOf([Yup.ref('password'), null], 'Şifreler eşleşmiyor') // Şifre eşleşme kontrolü
+        .oneOf([Yup.ref('password'), null], 'Şifreler eşleşmiyor')
 });
 
 function UserStep({ onNext }) {

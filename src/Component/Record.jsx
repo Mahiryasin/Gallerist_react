@@ -14,7 +14,7 @@ import { schema } from './RecordYup';
 import { useDispatch, useSelector } from 'react-redux';
 import { error_false, saveAddress, success_false } from '../Redux-Toolkit/AddressSlice';
 
-// Parent component'ten (Stepper) gelen onNext fonksiyonunu alıyoruz
+
 function AddressStep({ onNext }) {
   
   const success = useSelector((store) => store.Address.success);

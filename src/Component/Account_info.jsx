@@ -13,6 +13,7 @@ function Account_info() {
      const user_id=useSelector((store)=>{
          return store.Authentication.id;
       });
+      console.log(user_id);
         const token=useSelector((store)=>{
          return store.Authentication.token;
       });

@@ -15,7 +15,7 @@ function Menu() {
       <p>Her sürüşünüz özel, her aracınız değerli.</p>
       <div className='button_design'>
       <Button size="large" color="Warning" variant="contained"><Link to={"/Gallerist"}>Araba Satmak istiyorum .</Link></Button>
-      <Button  size="large" color="Warning" variant="contained"><Link>Araba Satın Almak istiyorum .</Link></Button>
+      <Button  size="large" color="Warning" variant="contained"><Link to={"/Customer_Login"}>Araba Satın Almak istiyorum .</Link></Button>
 
       </div>
       <a href='#go_hizmet'>
