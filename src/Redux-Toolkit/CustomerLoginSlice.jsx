@@ -10,6 +10,10 @@ const initialState={
     max_tarih:null,
     city:null,
     currency: "TRY",
+    success:false,
+    error_bakiye:false,
+    error_satis:false
+    
    
 }
 
@@ -20,6 +24,19 @@ export const GetAllCar=createAsyncThunk("GetAll_Car",async(action)=>{
       }
     });
     return Allcar.data;
+})
+
+export const SaledCar=createAsyncThunk("SaledCar",async(action)=>{
+    const saledcar=await axios.post(`http://localhost:8081/Saled/Api/SaledCar`,
+        {
+            car_id:action.car_id,
+            user_id:action.user_id,
+        },{
+      headers:{
+        "Authorization":`Bearer ${action.token}`
+      }
+    });
+    return saledcar.data;
 })
 
 export const Max_price_car=createAsyncThunk("maxprice",async(action)=>{
@@ -79,10 +96,16 @@ export const GetAllCarslice = createSlice({
         },
         set_currency: (state, action) => {
             state.currency = action.payload;
+        },
+        set_success_error:(state,action)=>{
+            state.error_bakiye=false;
+            state.error_satis=false;
+            state.success=false;
         }
     },
     extraReducers:(builder)=>{
         builder.addCase(GetAllCar.fulfilled,(state,action)=>{
+            console.log(action.payload);
             state.data=action.payload;
         });
         builder.addCase(GetAllCar.rejected,(state,action)=>{
@@ -110,9 +133,31 @@ export const GetAllCarslice = createSlice({
         
               
         });
+        builder.addCase(SaledCar.fulfilled,(state,action)=>{
+            console.log(action.payload);
+           if(action.payload==null || action.payload.message=="Yetersiz Bakiye!"){
+            console.log("error");
+            state.error_bakiye=true;
+
+           }
+           else if(action.payload==null || action.payload.message=="Araba satılamaz durumda!"){
+            state.error_satis=true;
+           }
+           else{
+            state.success=true;
+           }
+            
+
+            console.log("data geldi");
+        },);
+        builder.addCase(SaledCar.rejected,(state,action)=>{
+            state.error=true;
+            console.log("error*case");
+        }
+    );
     }
 });
 
-export const {set_min_fiyat, set_max_fiyat, set_min_tarih, set_max_tarih, set_city, set_currency } = GetAllCarslice.actions
+export const {set_min_fiyat, set_max_fiyat, set_min_tarih, set_max_tarih, set_city, set_currency,set_success_error } = GetAllCarslice.actions
 
 export default GetAllCarslice.reducer

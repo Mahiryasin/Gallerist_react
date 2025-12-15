@@ -9,6 +9,7 @@ import  All_AddressSlice  from './All_AddressSlice'
 import  Account_CustomerSlice  from './Account_CustomerSlice'
 import  ilanSlice  from './İlanlar'
 import  GetAllCarslice  from './CustomerLoginSlice'
+import  satisSlice  from './SatisSlice'
 export const store = configureStore({
   reducer: {
     galerist:galleristSlice,
@@ -20,7 +21,8 @@ export const store = configureStore({
     All_Address:All_AddressSlice,
     Customer_Address_info:Account_CustomerSlice,
     ilanlarım:ilanSlice,
-    CustomerLogin:GetAllCarslice
+    CustomerLogin:GetAllCarslice,
+    satis:satisSlice
    
   }
 })

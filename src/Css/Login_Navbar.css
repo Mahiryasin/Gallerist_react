@@ -19,7 +19,7 @@
 
    
 }
-ul{
+.navbar ul{
      display: flex;
 
      align-items: center;
@@ -36,7 +36,7 @@ li button{
 }
 
 
-ul li,li button{
+.navbar ul li,li button{
     cursor: pointer;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-weight: bold;

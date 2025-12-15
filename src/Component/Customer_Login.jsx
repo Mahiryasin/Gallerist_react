@@ -15,7 +15,6 @@ import FormLabel from '@mui/material/FormLabel';
 import { setvalue } from '../Redux-Toolkit/GalleristSlice';
 import { set_currency } from '../Redux-Toolkit/CustomerLoginSlice';
 
-
 function Customer_Login() {
 
   const [value, setValue] = React.useState(null);
@@ -40,6 +39,7 @@ function Customer_Login() {
   const token = useSelector((store) => store.Authentication.token);
   
   const carList = useSelector((store) => store.CustomerLogin.data);
+  console.log(carList);
 
   useEffect(() => {
     if (user_id && token) {

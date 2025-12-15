@@ -16,6 +16,21 @@ return Address.data;
 })
 
 
+export const Get_Gallerist_By_Car = createAsyncThunk(
+  "Gallerist/GetByCar",
+  async (action) => {
+    const response = await axios.get(
+      `http://localhost:8081/api/gallerists/get-gallerist/${action.car_id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${action.token}`,
+        },
+      }
+    );
+    return response.data;
+  }
+);
+
 export const Account_CustomerSlice=createSlice({
     name:"Account_Customer-info",
     initialState,
@@ -32,7 +47,13 @@ export const Account_CustomerSlice=createSlice({
          builder.addCase(Get_Customer_Account_info.rejected,(state,action)=>{
          alert("server error");
         });
-      
+      builder.addCase(Get_Gallerist_By_Car.fulfilled,(state,action)=>{
+        console.log(action.payload);
+         state.data=action.payload;
+        });
+         builder.addCase(Get_Gallerist_By_Car.rejected,(state,action)=>{
+         alert("server error");
+        });
 
     }
 

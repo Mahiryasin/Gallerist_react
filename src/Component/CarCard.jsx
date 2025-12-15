@@ -1,7 +1,9 @@
 import React from 'react'
 import "../Css/Carcard.css"
 import cars from "../assets/indir.jpeg"
+import { useNavigate } from 'react-router';
 function CarCard({car_info}) {
+  const naviagte=useNavigate();
   if (!car_info || !car_info.car) {
     return null;
   }
@@ -23,7 +25,7 @@ function CarCard({car_info}) {
         <p>{statusCode}</p>
     </div>
     <h4>{price+" "+currencyCode}</h4>
-    <button type='submit' className='Card-button'>Satın Al</button>
+    <button type='submit'onClick={()=>naviagte(`/SatısDetails/${id}`)} className='Card-button'>Satın Al</button>
 
     </div>
 

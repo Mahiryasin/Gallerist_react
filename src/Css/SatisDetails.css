@@ -1,0 +1,153 @@
+.details-container {
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.image-section {
+    flex: 2; 
+    height: 712px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.image-section img {
+    width: 100%;
+    object-fit: cover;
+     height: 100%;
+    border-radius: 12px;
+}
+
+
+.info-section {
+    flex: 1;
+    background-color: white;
+    padding: 30px;
+    height: 712px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.car-header h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.car-sub-info {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+
+.price-box {
+    margin: 20px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.price-label {
+    font-size: 14px;
+    color: #888;
+}
+
+.price-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.specs-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.specs-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.spec-label {
+    color: #777;
+    font-weight: 500;
+}
+
+.spec-value {
+    color: #333;
+    font-weight: 700;
+}
+
+.seller-card {
+    background-color: #f0f7ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #007bff;
+}
+
+.seller-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.seller-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.buy-btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #218838;
+}
+
+@media (max-width: 768px) {
+    .details-container {
+        flex-direction: column;
+    }
+    .image-section, .info-section {
+        width: 100%;
+    }
+   
+}
+ .container-satis{
+        width: 100%;
+        min-height: 100vh;
+        background-color: gray;
+    }

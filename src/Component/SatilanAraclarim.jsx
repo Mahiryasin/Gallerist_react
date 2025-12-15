@@ -1,16 +1,23 @@
-import React, { useState, useEffect } from 'react'; // useEffect eklendi
-import "../Css/ilan.css";
-import FilterListIcon from '@mui/icons-material/FilterList';
-import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
-import IlanCard from './IlanCard';
-import { count, fetchNewestCars, fetchOldestCars, info } from '../Redux-Toolkit/İlanlar';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState, useEffect } from 'react';
+import "../Css/SatilanAraclarım.css"
 
+import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
+import MonetizationOnIcon from '@mui/icons-material/MonetizationOn'; 
+import IlanCard from './IlanCard'; 
+
+import { 
+    fetchSoldCount, 
+    fetchNewestSoldCars, 
+    fetchOldestSoldCars,
+    fetchTotalEarnings 
+} from '../Redux-Toolkit/SatisSlice'; 
+
+import { useDispatch, useSelector } from 'react-redux';
 
 function SatilanAraclarim() {
 
-   
   const [sortOption, setSortOption] = useState("newest");
+  const [currency, setCurrency] = useState("TRY"); 
   
   const dispatch = useDispatch();
 
@@ -18,71 +25,103 @@ function SatilanAraclarim() {
   const user_id = useSelector((store) => store.Authentication.id);
   const token = useSelector((store) => store.Authentication.token);
   
- const data = useSelector((store) => store.ilanlarım.info_array);
- const counter = useSelector((store) => store.ilanlarım.info_count);
+  const data = useSelector((store) => store.satis.info_array);
+  const totalCars = useSelector((store) => store.satis.info_count);
+  
+  const totalEarnings = useSelector((store) => store.satis.total_earnings); 
 
- console.log(data);
-
-
-
+  console.log("Gelen Satış Verisi:", data);
+  console.log("Toplam Kazanç:", totalEarnings); 
   useEffect(() => {
     if (isLogin && user_id) {
-      dispatch(info({ user_id, token }));
-      dispatch(count({ user_id, token }));
-     
+      dispatch(fetchSoldCount({ user_id, token }));
+      dispatch(fetchNewestSoldCars({ user_id, token }));
+      dispatch(fetchTotalEarnings({ user_id, token, currency: "TRY" }));
     }
-    console.log(data);
-  }, [isLogin]);
+  }, [isLogin, user_id, token, dispatch]);
 
-  const totalCars =counter;
-  console.log(totalCars);
- const handleSortChange=(e)=>{
-   const selected=e.target.value;
-   if(selected=="newest"){
-    console.log("yeniden eskiye gore");
+  const handleCurrencyChange = (e) => {
+      const selectedCurrency = e.target.value;
+      setCurrency(selectedCurrency);
+      dispatch(fetchTotalEarnings({ user_id, token, currency: selectedCurrency }));
+  }
+
+  const handleSortChange = (e) => {
+    const selected = e.target.value;
     setSortOption(selected);
-    dispatch(fetchNewestCars({user_id,token}));
-   }
-   else if(selected=="oldest"){
-    setSortOption(selected);
-    dispatch(fetchOldestCars({user_id,token}));
-   }
+
+    if (selected === "newest") {
+        dispatch(fetchNewestSoldCars({ user_id, token }));
+    } else if (selected === "oldest") {
+        dispatch(fetchOldestSoldCars({ user_id, token }));
+    }
   }
 
   return (
-    <div className='ilan-page'>
+    <div className='ilan-page'> 
       
-      <div className="glass-header">
-        <div className="stat-box">
-          <div className="icon-circle">
-            <DirectionsCarIcon sx={{ fontSize: 30, color: 'white' }} />
-          </div>
-          <div className="stat-info">
-            <span className="stat-label">Satılan Araçlarım</span>
-            <span className="stat-number">{totalCars}</span>
-          </div>
+      <div className="stats-header-container">
+        
+        <div className="left-stats-wrapper">
+            
+            <div className="stat-item">
+                <div className="stat-icon-wrapper">
+                    <DirectionsCarIcon sx={{ fontSize: 26, color: 'white' }} />
+                </div>
+                <div className="stat-text-group">
+                    <span className="stat-title">Satılan Araç</span>
+                    <span className="stat-value">{totalCars || 0} Adet</span>
+                </div>
+            </div>
+
+            <div className="stat-item">
+                <div className="stat-icon-wrapper money-icon-bg">
+                    <MonetizationOnIcon sx={{ fontSize: 26, color: 'white' }} />
+                </div>
+                <div className="stat-text-group">
+                    <span className="stat-title">Toplam Kazanç</span>
+                    <span className="stat-value">
+                        {(totalEarnings || 0).toLocaleString('tr-TR', )} {currency}
+                    </span>
+                </div>
+            </div>
+
         </div>
 
-        <div className="filter-container">
-          <div className="filter-icon-wrapper">
-            <FilterListIcon sx={{ color: '#555' }} />
-          </div>
-          
-          <select 
-            className="stylish-select" 
-            value={sortOption} 
-            onChange={handleSortChange}
-          >
-            <option value="newest"> Yeniden eskiye göre sırala</option>
-            <option value="oldest"> Eskiden yeniye göre sırala</option>
-           
-          </select>
+        <div className="right-filters-wrapper">
+            
+            <select 
+                className="custom-dropdown currency-select"
+                value={currency}
+                onChange={handleCurrencyChange}
+            >
+                <option value="TRY">TRY ₺</option>
+                <option value="USD">USD $</option>
+                <option value="EUR">EUR €</option>
+            </select>
+
+            <select 
+                className="custom-dropdown sort-select" 
+                value={sortOption} 
+                onChange={handleSortChange}
+            >
+                <option value="newest">Yeniden eskiye sırala</option>
+                <option value="oldest">Eskiden yeniye sırala</option>
+            </select>
         </div>
+
       </div>
 
       <div className='card-container'>
-        
-     
+        {data && data.length > 0 ? (
+            data.map((car) => (
+                <IlanCard key={car.carId} details={car} /> 
+            ))
+        ) : (
+            <div style={{color: 'white', textAlign: 'center', width: '100%', marginTop: '20px', fontSize: '1.2rem'}}>
+                Henüz satılmış bir aracınız bulunmamaktadır.
+            </div>
+        )}
       </div>
 
     </div>
