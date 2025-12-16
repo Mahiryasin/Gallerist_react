@@ -1,71 +1,80 @@
-.ilanDetails{
-    background: url("../assets/car_images.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    object-fit: cover;
-    width: 100%;
+.ilanDetails {
+    background: url("../assets/car_images.png") center / cover no-repeat;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.ilanDetails-Container{
-  
-    display: flex;
-    flex-direction: row;
-    margin-top: 100px;
-    gap: 20px;
-
-}
-.ilanDetails img{
-    width: 400px;
-    height: 500px;
-}
-.info-contanier{
-    padding-top: 10px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    background-color: transparent;
-    backdrop-filter: blur(20px);
-    width: 300px;
-    height: 500px;
-    border: 1px solid black;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-}
-.ilan-card-details-price{
-  background-color: orange;
-   padding: 23px;
     width: 100%;
-    height: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 25px;
-    color: white;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif !important;
-
 }
-.ilan-card-details1{
-    padding: 23px;
-    position: relative;
-    height: 30px;
-     color: white;
-    font-size: 20px;
+
+.ilanDetails-Container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.ilanDetails img {
+    width: 420px;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.info-contanier {
+    width: 340px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.3);
+
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-
-    width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: white;
 }
-.ilan-card-details1::before{
-content: "";
-position: absolute;
-bottom: 0;
-left: 0;
-width: 100%;
-height: 1px;
-background-color: white;
 
+.info-contanier h2 {
+    margin-bottom: 15px;
+}
+
+.ilan-card-details-price {
+    background: linear-gradient(135deg, orange, darkorange);
+    width: 100%;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.ilan-card-details1 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 10px;
+    font-size: 17px;
+    position: relative;
+}
+
+.ilan-card-details1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
 }

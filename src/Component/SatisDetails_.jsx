@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import "../Css/İlanDetails.css" // Tasarımın birebir aynı olması için aynı CSS dosyasını kullanıyoruz
+import "../Css/İlanDetails.css" 
 import { useParams } from 'react-router';
 import { useSelector } from 'react-redux'
 
@@ -39,22 +39,22 @@ function SaledDetails() {
                             <h2 style={{ textAlign: 'center', fontSize: "30px", padding: "20px" }}>Araç Bilgileri</h2>
 
                             <div className='ilan-card-details-price'>
-                                <span style={{ fontWeight: 'bold' }}>Fiyat :</span>
+                                <span style={{ fontWeight: 'bold' }}>Fiyat: </span>
                                 <span>{car_details.price + "  " + car_details.currencyCode}</span>
                             </div>
 
                             <div className='ilan-card-details1'>
-                                <span style={{ fontWeight: 'bold' }}>Marka :</span>
+                                <span style={{ fontWeight: 'bold' }}>Marka: </span>
                                 <span>{car_details.brand}</span>
                             </div>
 
                             <div className='ilan-card-details1'>
-                                <span style={{ fontWeight: 'bold' }}>Model :</span>
+                                <span style={{ fontWeight: 'bold' }}>Model: </span>
                                 <span>{car_details.model}</span>
                             </div>
 
                             <div className='ilan-card-details1'>
-                                <span style={{ fontWeight: 'bold' }}>Yıl :</span>
+                                <span style={{ fontWeight: 'bold' }}>Yıl: </span>
                                 <span>{car_details.productionYear}</span>
                             </div>
 
@@ -68,12 +68,12 @@ function SaledDetails() {
                                 <span>{car_details.damagePrice}</span>
                             </div>
                             <div className='ilan-card-details1'>
-                                <span style={{ fontWeight: 'bold' }}>Plaka :</span>
+                                <span style={{ fontWeight: 'bold' }}>Plaka: </span>
                                 <span>{car_details.plaka}</span>
                             </div>
                          
                             <div className='ilan-card-details1'>
-                                <span style={{ fontWeight: 'bold' }}>Satıcı :</span>
+                                <span style={{ fontWeight: 'bold' }}>Satıcı:</span>
                                 <span>{car_details.galleristFirstName} {car_details.galleristLastName}</span>
                             </div>
 

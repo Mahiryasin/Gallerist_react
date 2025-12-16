@@ -8,6 +8,9 @@
 }
 
 .image-section {
+    filter: drop-shadow(3px 3px white) brightness(1.2);
+
+
     flex: 2; 
     height: 712px;
     background-color: #f8f9fa;
@@ -20,6 +23,8 @@
 }
 
 .image-section img {
+    border: 2px solid white;
+
     width: 100%;
     object-fit: cover;
      height: 100%;
@@ -29,7 +34,8 @@
 
 .info-section {
     flex: 1;
-    background-color: white;
+    background:transparent;
+    backdrop-filter: blur(75px);
     padding: 30px;
     height: 712px;
     border-radius: 12px;
@@ -41,13 +47,13 @@
 
 .car-header h1 {
     font-size: 28px;
-    color: #333;
+    color:white;
     margin-bottom: 5px;
 }
 
 .car-sub-info {
     font-size: 16px;
-    color: #666;
+    color:white;
     margin-bottom: 20px;
     display: flex;
     gap: 15px;
@@ -62,13 +68,13 @@
 
 .price-label {
     font-size: 14px;
-    color: #888;
+    color: white;
 }
 
 .price-value {
     font-size: 36px;
     font-weight: 800;
-    color: #2c3e50;
+    color: white;
 }
 
 .specs-list {
@@ -85,7 +91,7 @@
 }
 
 .spec-label {
-    color: #777;
+    color: white;
     font-weight: 500;
 }
 
@@ -120,6 +126,7 @@
 }
 
 .buy-btn {
+    transition: 0.7s all ease;
     margin-top: 25px;
     width: 100%;
     padding: 15px;
@@ -130,11 +137,11 @@
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.3s;
 }
 
 .buy-btn:hover {
     background-color: #218838;
+    transform: translateY(-10px);
 }
 
 @media (max-width: 768px) {
@@ -149,5 +156,7 @@
  .container-satis{
         width: 100%;
         min-height: 100vh;
-        background-color: gray;
+        background:url("../assets/Gemini_Generated_Image_obb2llobb2llobb2.png");
+        background-size: 100% 100%;
+        object-fit: cover;
     }

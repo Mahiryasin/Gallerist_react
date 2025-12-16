@@ -59,11 +59,11 @@ function CheckList() {
                 height: "35px",
                 borderRadius: "10px",
                 padding: "0",
-                color: "#000" 
+                color: "white" 
               }}
             >
               {iller.map((il) => (
-                <option key={il} value={il}>
+                <option style={{color:"black"}} key={il} value={il}>
                   {il}
                 </option>
               ))}

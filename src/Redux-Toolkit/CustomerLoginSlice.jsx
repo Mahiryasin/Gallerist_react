@@ -12,7 +12,8 @@ const initialState={
     currency: "TRY",
     success:false,
     error_bakiye:false,
-    error_satis:false
+    error_satis:false,
+    cleaned:false
     
    
 }
@@ -101,6 +102,13 @@ export const GetAllCarslice = createSlice({
             state.error_bakiye=false;
             state.error_satis=false;
             state.success=false;
+        },
+        set_cleaned:(state,action)=>{
+           
+                state.cleaned=true;
+            },
+        none_cleaned:(state,action)=>{
+            state.cleaned=false;
         }
     },
     extraReducers:(builder)=>{
@@ -158,6 +166,6 @@ export const GetAllCarslice = createSlice({
     }
 });
 
-export const {set_min_fiyat, set_max_fiyat, set_min_tarih, set_max_tarih, set_city, set_currency,set_success_error } = GetAllCarslice.actions
+export const {set_min_fiyat, set_max_fiyat, set_min_tarih, set_max_tarih, set_city, set_currency,set_success_error,set_cleaned,none_cleaned } = GetAllCarslice.actions
 
 export default GetAllCarslice.reducer

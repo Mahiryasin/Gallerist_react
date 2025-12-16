@@ -42,42 +42,42 @@ function İlanDetails() {
                 <h2 style={{textAlign:'center',fontSize:"30px",padding:"20px"}}>Araç Bilgileri</h2>
 
                  <div className='ilan-card-details-price'>
-                  <span style={{fontWeight:'bold'}}>Fiyat :</span>
+                  <span style={{fontWeight:'bold'}}>Fiyat:</span>
                   <span>{car_details.price+"  "+car_details.currencyCode}</span>
                 </div>
 
 
                 <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>Marka :</span>
+                  <span style={{fontWeight:'bold'}}>Marka:</span>
                   <span>{car_details.brand}</span>
                 </div>
 
                 <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>Model :</span>
+                  <span style={{fontWeight:'bold'}}>Model:</span>
                   <span>{car_details.model}</span>
                 </div>
 
                 <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>Yıl :</span>
+                  <span style={{fontWeight:'bold'}}>Yıl:</span>
                   <span>{car_details.productionYear}</span>
                 </div>
 
                
                 <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>Durum :</span>
+                  <span style={{fontWeight:'bold'}}>Durum:</span>
                   <span>{car_details.statusCode}</span>
                 </div>
 
                 <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>damagePrice :</span>
+                  <span style={{fontWeight:'bold'}}>damagePrice:</span>
                   <span>{car_details.damagePrice}</span>
                 </div>
                   <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>plaka :</span>
+                  <span style={{fontWeight:'bold'}}>plaka:</span>
                   <span>{car_details.plaka}</span>
                 </div>
                  <div className='ilan-card-details1'>
-                  <span style={{fontWeight:'bold'}}>productionYear :</span>
+                  <span style={{fontWeight:'bold'}}>productionYear:</span>
                   <span>{car_details.productionYear}</span>
                 </div>
                 

@@ -10,13 +10,15 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import { List } from '@mui/material';
 import CheckList from './CheckList';
 import { useDispatch } from 'react-redux';
-import { set_min_tarih,set_max_tarih } from '../Redux-Toolkit/CustomerLoginSlice';
+import {none_cleaned, set_cleaned, set_min_tarih,set_max_tarih } from '../Redux-Toolkit/CustomerLoginSlice';
+import { useSelector } from 'react-redux';
 
 function List2() {
 
       const dispatch=useDispatch();
 
       const [open, setOpen] = React.useState(true);
+       const cleaned=useSelector((store)=>store.CustomerLogin.cleaned);
     
       const [min_tarih,setmin_tarih]=useState(0);
       const [max_tarih,setmax_tarih]=useState(0);
@@ -27,6 +29,13 @@ function List2() {
        dispatch(set_min_tarih(min_tarih));
        dispatch(set_max_tarih(max_tarih));
       },[min_tarih,max_tarih]);
+       useEffect(()=>{
+            if(cleaned){
+              console.log(cleaned);
+              setmin_tarih(0);
+              setmax_tarih(0);
+            }
+          },[cleaned,dispatch])
   return (
     
       <List sx={{ display: 'block',borderBottom:"1px solid black" }}>
@@ -43,8 +52,8 @@ function List2() {
          <Collapse in={open} timeout="auto" unmountOnExit>
            <List component="div" disablePadding>
            <div className='input-div'>
-             <input type='number' value={min_tarih} placeholder='Min' onChange={(e)=>setmin_tarih(e.target.value)}></input>
-             <input type='number' value={max_tarih} placeholder='Max' onChange={(e)=>setmax_tarih(e.target.value)}></input>
+             <input type='number' className='input-list' value={min_tarih} placeholder='Min' onChange={(e)=>setmin_tarih(e.target.value)}></input>
+             <input type='number'  className='input-list' value={max_tarih} placeholder='Max' onChange={(e)=>setmax_tarih(e.target.value)}></input>
            </div>
            </List>
         

@@ -1,99 +1,196 @@
-.Customer-Container{
-    background-color: rgba(200, 200, 200, 0.9);
+.Customer-Container {
+    background: url("../assets/Gemini_Generated_Image_obb2llobb2llobb2.png");
+    background-size: 100% 100%;
+    object-fit: cover;
     width: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
 }
 
-
-.Header{
-    padding-left: 5px;
-    margin-top: 100px;
+.Header {
+    background-color: transparent;
+    backdrop-filter: blur(20px);
+    margin-top: 80px; 
     width: 100%;
     height: 60px;
-    border-top: 1px solid gray;
-    border-bottom: 1px solid gray;
     display: flex;
     align-items: center;
-    gap: 3px;
-    flex-direction: row;
+    padding: 0 40px; 
+    gap: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    color: #555;
+    font-size: 15px;
 }
-.Header p:nth-of-type(2){
-    font-weight: bold;
+
+.Header p{
+    font-size: 25px;
+
 }
-.Filter{
-    width: 250px;
+
+.Header p:nth-of-type(2) {
+    font-weight: 600;
+    color: #ff6b6b;
+}
+
+.Saled-Car-Container {
     display: flex;
-    flex-direction: column;
-  
-    gap: 50px;
-}
-.Car-Container{
+    flex-direction: row;
+    padding: 30px 40px;
     gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.Filter {
+    width: 300px; 
+    min-width: 300px;
+    background:transparent;
+    backdrop-filter: blur(30px);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     display: flex;
     flex-direction: column;
-    width: calc(100% - 250px);
-  
+    gap: 25px;
+    height: fit-content; 
+    position: sticky; 
+    top: 100px;
 }
-.Saled-Car-Container{
-    margin-top: 40px;
-    padding-bottom: 20px;
-    padding-left: 30px;
- 
-    display: flex;
-    flex-direction: row;
-    gap: 70px;
-}
-.input-div{
-    display: flex;
-    gap: 5px;
-    flex-direction: row;
-}
-.input-div input{
-    width: 110px;
-    height: 30px;
-    border-radius: 20px;
-    background-color: transparent;
-    outline: none;
-    padding-left: 5px;
-}
-.input-div input:focus{
-    border-color: white;
-}
-.filter-class{
+
+.filter-class {
     display: flex;
     width: 100%;
     justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
 }
-.filter-class p:nth-of-type(1){
+
+.filter-class p:nth-of-type(1) {
+    font-weight: 700;
+    font-size: 18px;
+    color: black;
+    margin: 0;
+}
+
+.filter-class p:nth-of-type(2) {
+    color: #ff6b6b;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 0;
+}
+
+.filter-class p:nth-of-type(2):hover {
+    text-decoration: underline;
+}
+
+.currency-select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    font-size: 15px;
+    width: 100%;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #333;
+}
+
+.currency-select:focus {
+    border-color: #ff6b6b;
+    background-color: white;
+}
+
+.filter-button {
+    width: 100%;
+    height: 45px;
+    border-radius: 8px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #333 0%, #000 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.filter-button:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
+}
+
+
+.Car-Container {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Car-Container h2 {
+    font-size: 24px;
+    color: #333;
+    margin: 0;
+}
+
+.count-div {
     font-weight: bold;
-    font-size: 20px;
-}
-.filter-class p:nth-of-type(2){
-    color: blue;
-}
-.Car-Container h2:nth-of-type(1){
-}
-.Car-Container  .count-div{
     font-size: 20px;
     display: flex;
     flex-direction: row;
     gap: 5px;
+    color: #666;
+    align-items: center;
 }
-.Car-Container  .count-div p:nth-child(1){
-font-weight: bold;
-}
-.filter-button{
-    width: 250px;
-    height: 40px;
-    border-radius: 10px;
-    font-size: 20px;
-    background-color: gray;
-    cursor: pointer;
-    transition: 0.7s all ease;
+
+.count-div p:nth-child(1) {
     font-weight: bold;
+    color:white;
+    font-size: 25px;
 }
-.filter-button:hover{
-    background-color: orange;
+
+.Car-Card-Container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px;
+    width: 100%;
+}
+.input-list{
+    background: transparent;
+    outline: none;
+    height: 30px;
+    width: 120px;
+    border-radius: 10px;
+    padding-left: 10px;
+    border-color: white;
+}
+.input-div{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+
+}
+
+@media (max-width: 900px) {
+    .Saled-Car-Container {
+        flex-direction: column;
+    }
+    
+    .Filter {
+        width: 100%; 
+        position: relative;
+        top: 0;
+    }
 }

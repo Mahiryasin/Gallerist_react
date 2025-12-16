@@ -14,6 +14,7 @@ import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import { setvalue } from '../Redux-Toolkit/GalleristSlice';
 import { set_currency } from '../Redux-Toolkit/CustomerLoginSlice';
+import { set_cleaned } from '../Redux-Toolkit/CustomerLoginSlice';
 
 function Customer_Login() {
 
@@ -40,6 +41,9 @@ function Customer_Login() {
   
   const carList = useSelector((store) => store.CustomerLogin.data);
   console.log(carList);
+  const func=(value,setvalue)=>{
+   setvalue(value);
+  }
 
   useEffect(() => {
     if (user_id && token) {
@@ -109,16 +113,16 @@ function Customer_Login() {
   </RadioGroup>
 
   <div style={{ marginTop: '15px', display: 'flex', flexDirection: 'column' }}>
-      <label style={{ marginBottom: '5px', fontWeight: 'bold', fontSize: '14px', color: '#555' }}>Para Birimi</label>
+      <label style={{ marginBottom: '5px', fontWeight: 'bold', fontSize: '14px', color: 'black' }}>Para Birimi</label>
       <select 
           value={currency} 
           onChange={(e) => dispatch(set_currency(e.target.value))}
           style={{
               padding: '8px',
-              borderRadius: '4px',
+              borderRadius: '10px',
               outline:"none",
               border: '1px solid #ccc',
-              backgroundColor:"gray",
+              backgroundColor:"transparent",
               fontSize: '16px',
               cursor: 'pointer',
               width: '100%' 
@@ -133,7 +137,8 @@ function Customer_Login() {
 </FormControl>
           <div className='filter-class'>
             <p>Filtrele</p>
-            <p>Temizle</p>
+            <p onClick={()=> dispatch(set_cleaned())
+            }>Temizle</p>
           </div>
            <List_/>
            <List2/>
@@ -144,10 +149,10 @@ function Customer_Login() {
           }}>Filtrele</button>
         </form>
         <div className='Car-Container'>
-          <h2>Satılık araba modelleri ve fiyatları</h2>
+          <h2 style={{color:"white"}}>Satılık araba modelleri ve fiyatları</h2>
           <div className='count-div'>
             <p>{count}</p>
-            <p>Araba Bulundu .</p>
+            <p style={{color:"white"}}>Araba Bulundu .</p>
           </div>
           
             <div className='Car-Card-Container'>

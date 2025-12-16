@@ -38,6 +38,10 @@ function Gallerist() {
   const error=useSelector((store)=>store.galerist.error);
   const [photo,setphoto]=useState(null);
   useEffect(()=>{
+      dispatch(seterror());
+      dispatch(setvalue());
+  },[])
+  useEffect(()=>{
     if(value || error){
       setTimeout(() => {
         dispatch(seterror());

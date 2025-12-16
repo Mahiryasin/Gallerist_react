@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react'; // useEffect eklendi
 import "../Css/ilan.css";
 import FilterListIcon from '@mui/icons-material/FilterList';
 import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
-import IlanCard from './IlanCard';
 import { count, fetchNewestCars, fetchOldestCars, info } from '../Redux-Toolkit/İlanlar';
 import { useDispatch, useSelector } from 'react-redux';
+import IlanCard  from"./IlanCard"
 
 
 function Ilanlar() {
