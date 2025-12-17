@@ -32,6 +32,10 @@ function CustomerStep({onNext}) {
 
   const dispatch = useDispatch();
   const Navigate=useNavigate();
+  useEffect(()=>{
+   dispatch(setsuccess());
+   dispatch(seterror());
+  },[])
 
   useEffect(() => {
     if (success || error) {
